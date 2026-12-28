@@ -68,6 +68,10 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   name: restaurant.name,
+  parentOrganization: {
+    "@type": "Organization",
+    name: "OHAD Group",
+  },
   telephone: restaurant.phone,
   email: restaurant.email,
   priceRange: "₹₹",

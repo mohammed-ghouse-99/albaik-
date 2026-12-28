@@ -16,9 +16,11 @@ export function SiteFooter() {
             <div className="flex items-center gap-3.5">
               <BrandMark size="md" />
               <div>
-                <h2 className="font-display text-2xl leading-none text-white">AL BAIK</h2>
+                <h2 className="font-display text-2xl leading-none text-white">
+                  AL BAIK <span className="text-gold">BY OHAD</span>
+                </h2>
                 <p className="font-condensed mt-0.5 text-xs font-bold tracking-[0.16em] text-gold uppercase">
-                  Hyderabad · by OHAD Group
+                  OHAD Group · Hyderabad
                 </p>
               </div>
             </div>

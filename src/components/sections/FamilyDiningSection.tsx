@@ -47,14 +47,25 @@ export function FamilyDiningSection() {
               kebabs and exciting combos at {restaurant.name}.
             </p>
 
-            <div className="relative mt-7 aspect-[16/10] overflow-hidden border-4 border-white shadow-xl">
-              <Image
-                src={MENU_IMAGES.familyDining}
-                alt="Abundant family dining table with Arabian mandi, broasted chicken, burgers, fries and kababs"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
+            <div className="mt-7 grid gap-3 sm:grid-cols-5">
+              <div className="relative aspect-[16/10] overflow-hidden border-4 border-white shadow-xl sm:col-span-3 sm:aspect-[4/3]">
+                <Image
+                  src={MENU_IMAGES.familyDining}
+                  alt="Abundant family dining table with Arabian mandi, broasted chicken, burgers, fries and kababs"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 32vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-[4/3] overflow-hidden border-4 border-white shadow-xl sm:col-span-2">
+                <Image
+                  src={restaurant.diningHallImage}
+                  alt="OHAD Restaurant Group family dining hall in Moin Bagh, Hyderabad"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 22vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
 
             <div className="mt-5 flex flex-wrap gap-3">

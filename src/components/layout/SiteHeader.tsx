@@ -72,10 +72,10 @@ export function SiteHeader() {
             <BrandMark size="sm" priority className="sm:h-11 sm:w-11" />
             <div className="min-w-0 leading-none">
               <span className="font-display block truncate text-lg tracking-wide text-white sm:text-xl">
-                AL BAIK
+                AL BAIK <span className="text-gold">· OHAD GROUP</span>
               </span>
-              <span className="font-condensed block truncate text-[11px] font-bold tracking-[0.14em] text-gold uppercase sm:text-xs">
-                Hyderabad · by OHAD
+              <span className="font-condensed block truncate text-[11px] font-bold tracking-[0.14em] text-cream/85 uppercase sm:text-xs">
+                Hyderabad · Moin Bagh
               </span>
             </div>
           </Link>
@@ -189,9 +189,11 @@ export function SiteHeader() {
                 <div className="flex items-center gap-3">
                   <BrandMark size="sm" />
                   <div>
-                    <p className="font-display text-lg leading-none text-white">AL BAIK</p>
-                    <p className="font-condensed text-[11px] font-bold tracking-[0.12em] text-gold uppercase">
-                      by OHAD Group
+                    <p className="font-display text-lg leading-none text-white">
+                      AL BAIK <span className="text-gold">· OHAD</span>
+                    </p>
+                    <p className="font-condensed text-[11px] font-bold tracking-[0.12em] text-cream/85 uppercase">
+                      by OHAD Group · Hyderabad
                     </p>
                   </div>
                 </div>

@@ -49,7 +49,7 @@ export function HeroSection() {
               className="mb-5 inline-flex items-center gap-3"
             >
               <span className="ribbon-tag inline-block bg-gold px-5 py-1.5 font-condensed text-xs font-extrabold tracking-[0.18em] text-deep-red uppercase shadow-md sm:text-sm">
-                Moin Bagh · Hyderabad
+                OHAD Group · Moin Bagh, Hyderabad
               </span>
             </motion.div>
 
@@ -147,9 +147,9 @@ export function HeroSection() {
               <div className="rounded-full bg-crimson-dark/50 p-3 ring-1 ring-gold/40 backdrop-blur-xs">
                 <BrandMark size="hero" priority className="border-[3px] shadow-2xl" />
               </div>
-              <div className="mt-4 border-l-2 border-gold bg-charcoal/80 px-4 py-2.5 text-right backdrop-blur-xs">
-                <p className="font-condensed text-xs font-bold tracking-[0.16em] text-gold uppercase">
-                  Direct WhatsApp Orders
+              <div className="mt-4 border-l-2 border-gold bg-charcoal/85 px-4 py-3 text-right backdrop-blur-xs">
+                <p className="font-condensed text-xs font-extrabold tracking-[0.18em] text-gold uppercase">
+                  OHAD Group Hospitality
                 </p>
                 <a
                   href={restaurant.telUrl}

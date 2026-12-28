@@ -24,6 +24,9 @@ export const restaurant = {
   disclaimer:
     "Final pricing, availability, applicable charges and delivery arrangements will be confirmed by our restaurant team on WhatsApp.",
   logoPath: "/branding/albaik-logo.jpg",
+  ohadLogoPath: "/branding/ohad-group-logo.jpg",
+  diningHallImage: "/restaurant/ohad-dining-hall.jpg",
+  storefrontImage: "/restaurant/storefront-night.jpg",
 } as const;
 
 export const restaurantOfferings = [

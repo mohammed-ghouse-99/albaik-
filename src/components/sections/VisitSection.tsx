@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { Instagram, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { restaurant } from "@/config/restaurant";
-import { BrandMark } from "@/components/ui/BrandMark";
 import { buildWhatsAppUrl, whatsappMessages } from "@/lib/whatsapp";
 
 export function VisitSection() {
@@ -110,32 +110,39 @@ export function VisitSection() {
             </div>
           </div>
 
-          {/* Editorial Location Panel (no fabricated map pin or coordinates) */}
-          <div className="pattern-arabian-dark relative flex flex-col items-center justify-center bg-crimson-dark p-10 text-center text-white lg:col-span-5">
-            <div className="pointer-events-none absolute inset-4 border border-gold/30" />
-            <BrandMark size="lg" className="border-[3px] shadow-xl" />
-            <p className="font-condensed mt-6 text-xs font-extrabold tracking-[0.22em] text-gold uppercase">
-              Google Maps Navigation
-            </p>
-            <h3 className="font-display mt-2 text-4xl leading-none text-white uppercase">
-              MOIN BAGH
-            </h3>
-            <p className="mt-2 text-sm text-cream/80">
-              Hyderabad, Telangana 500023
-            </p>
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-cream/70">
-              Tap below to open our verified restaurant location directly in Google Maps for live
-              turn-by-turn directions.
-            </p>
-            <a
-              href={restaurant.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 bg-gold px-6 py-3.5 font-condensed text-sm font-extrabold tracking-wider text-charcoal uppercase shadow-lg transition-colors hover:bg-gold-hover"
-            >
-              <Navigation className="h-4 w-4" />
-              Open in Google Maps
-            </a>
+          {/* Real Illuminated Storefront + Google Maps Panel */}
+          <div className="relative flex min-h-[380px] flex-col justify-end overflow-hidden bg-charcoal text-white lg:col-span-5">
+            <Image
+              src={restaurant.storefrontImage}
+              alt="AL BAIK Hyderabad by OHAD Group illuminated restaurant storefront in Moin Bagh"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/20"
+            />
+            <div className="relative z-10 p-8 sm:p-10">
+              <div className="mb-4 inline-flex items-center gap-2 bg-gold px-3 py-1 font-condensed text-xs font-extrabold tracking-[0.16em] text-charcoal uppercase">
+                OHAD Restaurant Group
+              </div>
+              <h3 className="font-display text-4xl leading-none text-white uppercase">
+                MOIN BAGH, HYDERABAD
+              </h3>
+              <p className="mt-2 text-sm text-cream/85">
+                Telangana 500023 · Near Hindustan Petroleum, Edi Bazaar
+              </p>
+              <a
+                href={restaurant.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 bg-gold px-6 py-3.5 font-condensed text-sm font-extrabold tracking-wider text-charcoal uppercase shadow-lg transition-colors hover:bg-gold-hover"
+              >
+                <Navigation className="h-4 w-4" />
+                Open in Google Maps
+              </a>
+            </div>
           </div>
         </div>
       </div>
