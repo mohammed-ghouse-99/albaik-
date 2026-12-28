@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-crimson: #b91c1c;
+  --color-crimson-bright: #c81014;
+  --color-deep-red: #7f1d1d;
+  --color-crimson-dark: #4a0d0d;
+  --color-gold: #f5b921;
+  --color-gold-hover: #e5a810;
+  --color-cream: #fff8ed;
+  --color-beige: #f5e8d5;
+  --color-beige-dark: #e8d5b8;
+  --color-charcoal: #171717;
+  --color-charcoal-soft: #262321;
+  --color-whatsapp: #16a34a;
+  --color-whatsapp-hover: #15803d;
+
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-condensed: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --font-anton: "Anton";
+  --font-barlow-condensed: "Barlow Condensed";
+  --font-plus-jakarta: "Plus Jakarta Sans";
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fff8ed;
+  color: #171717;
+}
+
+body {
+  background-color: #fff8ed;
+  color: #171717;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Display typography helpers */
+.font-display {
+  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.font-condensed {
+  font-family: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+}
+
+/* Subtle scrollbar hiding for horizontal category rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp Arabian geometric lattice overlays */
+.pattern-arabian-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B91C1C' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M28 0l28 28-28 28L0 28z'/%3E%3Cpath d='M28 8l20 20-20 20L8 28z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-arabian-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F5B921' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M28 0l28 28-28 28L0 28z'/%3E%3Cpath d='M28 8l20 20-20 20L8 28z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Golden ribbon notch inspired by the AL BAIK Hyderabad logo */
+.ribbon-tag {
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+}
+
+/* Clean focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #f5b921;
+  outline-offset: 2px;
+}
+
+/* Ensure anchor scroll lands below sticky navbar */
+section[id],
+div[id] {
+  scroll-margin-top: 88px;
+}
