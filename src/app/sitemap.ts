@@ -5,18 +5,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = restaurant.siteUrl || "https://example.com";
   const now = new Date();
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/menu`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
+  const routes = [
+    { path: "", priority: 1 },
+    { path: "/menu", priority: 0.9 },
+    { path: "/about", priority: 0.8 },
+    { path: "/family-dining", priority: 0.85 },
+    { path: "/offers", priority: 0.8 },
+    { path: "/visit-us", priority: 0.85 },
   ];
+
+  return routes.map((route) => ({
+    url: `${baseUrl}${route.path}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: route.priority,
+  }));
 }

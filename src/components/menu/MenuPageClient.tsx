@@ -1,12 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { MenuSection } from "@/components/menu/MenuSection";
 import { WhatsAppQuickStrip } from "@/components/sections/WhatsAppQuickStrip";
+import { getPublishedCategories } from "@/data/menu";
 import type { MenuCategoryId } from "@/types/menu";
 
 export function MenuPageClient() {
-  const [activeCategory, setActiveCategory] = useState<MenuCategoryId | "all">("all");
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  const validIds = getPublishedCategories().map((c) => c.id);
+
+  const initialCategory: MenuCategoryId | "all" =
+    categoryParam && validIds.includes(categoryParam as MenuCategoryId)
+      ? (categoryParam as MenuCategoryId)
+      : "all";
+
+  const [activeCategory, setActiveCategory] = useState<MenuCategoryId | "all">(initialCategory);
+
+  useEffect(() => {
+    if (categoryParam && validIds.includes(categoryParam as MenuCategoryId)) {
+      setActiveCategory(categoryParam as MenuCategoryId);
+    } else if (!categoryParam) {
+      setActiveCategory("all");
+    }
+  }, [categoryParam, validIds]);
 
   return (
     <div className="pt-[74px]">

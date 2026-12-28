@@ -23,7 +23,7 @@ const quickActions = [
     number: "03",
     title: "Place an Order",
     subtitle: "Browse menu & cart",
-    href: "/#menu",
+    href: "/menu",
     external: false,
     icon: MessageCircle,
   },

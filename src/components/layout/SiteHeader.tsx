@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, MessageCircle, ShoppingBag, X, Mail, MapPin, Phone, Instagram } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -12,14 +13,16 @@ import { useCartStore } from "@/store/cart-store";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { label: "Home", href: "/#home" },
-  { label: "Our Menu", href: "/#menu" },
-  { label: "About Us", href: "/#about" },
-  { label: "Family Dining", href: "/#family-dining" },
-  { label: "Visit Us", href: "/#visit-us" },
+  { label: "Home", href: "/" },
+  { label: "Our Menu", href: "/menu" },
+  { label: "About Us", href: "/about" },
+  { label: "Family Dining", href: "/family-dining" },
+  { label: "Offers", href: "/offers" },
+  { label: "Visit Us", href: "/visit-us" },
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -54,7 +57,7 @@ export function SiteHeader() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          scrolled
+          scrolled || pathname !== "/"
             ? "border-b border-gold/25 bg-crimson-dark/96 shadow-lg backdrop-blur-md"
             : "bg-gradient-to-b from-charcoal/85 via-charcoal/45 to-transparent"
         )}
@@ -62,7 +65,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Brand Identity */}
           <Link
-            href="/#home"
+            href="/"
             className="flex min-w-0 items-center gap-2.5 sm:gap-3"
             aria-label={restaurant.name}
           >
@@ -78,16 +81,23 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex xl:gap-7">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="font-condensed text-[15px] font-bold tracking-wider text-cream/90 uppercase transition-colors hover:text-gold"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex xl:gap-6">
+            {navLinks.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "font-condensed text-[15px] font-bold tracking-wider uppercase transition-colors hover:text-gold",
+                    active ? "text-gold" : "text-cream/90"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right Actions */}

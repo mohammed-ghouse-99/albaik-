@@ -51,4 +51,13 @@ describe("menu catalogue integrity", () => {
   it("includes all 13 requested categories in the explorer", () => {
     expect(menuCategories.length).toBe(13);
   });
+
+  it("never reuses the same dish image across different published menu items", () => {
+    const publishedWithImages = getPublishedMenuItems().filter((i) => Boolean(i.image));
+    const seen = new Set<string>();
+    for (const item of publishedWithImages) {
+      expect(seen.has(item.image!)).toBe(false);
+      seen.add(item.image!);
+    }
+  });
 });

@@ -38,32 +38,32 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-cream/80">
               <li>
-                <Link href="/#home" className="transition-colors hover:text-gold">
+                <Link href="/" className="transition-colors hover:text-gold">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/#menu" className="transition-colors hover:text-gold">
+                <Link href="/menu" className="transition-colors hover:text-gold">
                   Our Menu
                 </Link>
               </li>
               <li>
-                <Link href="/menu" className="transition-colors hover:text-gold">
-                  Full Menu Page
-                </Link>
-              </li>
-              <li>
-                <Link href="/#about" className="transition-colors hover:text-gold">
+                <Link href="/about" className="transition-colors hover:text-gold">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/#family-dining" className="transition-colors hover:text-gold">
+                <Link href="/family-dining" className="transition-colors hover:text-gold">
                   Family Dining
                 </Link>
               </li>
               <li>
-                <Link href="/#visit-us" className="transition-colors hover:text-gold">
+                <Link href="/offers" className="transition-colors hover:text-gold">
+                  Latest Offers
+                </Link>
+              </li>
+              <li>
+                <Link href="/visit-us" className="transition-colors hover:text-gold">
                   Visit Us
                 </Link>
               </li>

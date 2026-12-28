@@ -1,32 +1,13 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getPublishedCategories } from "@/data/menu";
-import type { MenuCategoryId } from "@/types/menu";
 
-interface CategoryExplorerProps {
-  onSelectCategory?: (categoryId: MenuCategoryId) => void;
-}
-
-export function CategoryExplorer({ onSelectCategory }: CategoryExplorerProps) {
+export function CategoryExplorer() {
   const categories = getPublishedCategories();
 
-  const handleSelect = (categoryId: MenuCategoryId) => {
-    if (onSelectCategory) {
-      onSelectCategory(categoryId);
-    }
-    const target = document.getElementById("menu");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
-    <section
-      id="categories"
-      className="pattern-arabian-light border-b border-beige-dark bg-cream py-16 lg:py-20"
-    >
+    <section className="pattern-arabian-light border-b border-beige-dark bg-cream py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -37,19 +18,20 @@ export function CategoryExplorer({ onSelectCategory }: CategoryExplorerProps) {
               OUR MENU <span className="text-crimson">CATEGORIES</span>
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-charcoal/70">
-            Jump straight to crispy burgers, wraps, aromatic Arabian mandi, kababs, starters, and
-            everyday extras.
-          </p>
+          <Link
+            href="/menu"
+            className="inline-flex items-center gap-2 font-condensed text-sm font-extrabold tracking-wider text-crimson uppercase hover:underline"
+          >
+            View Full Digital Menu
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
-        {/* Horizontal scroll rail on mobile, balanced grid on desktop */}
         <div className="no-scrollbar -mx-4 mt-10 flex gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-5">
           {categories.map((category) => (
-            <button
+            <Link
               key={category.id}
-              type="button"
-              onClick={() => handleSelect(category.id)}
+              href={`/menu?category=${category.id}`}
               className="group relative flex w-[180px] shrink-0 flex-col overflow-hidden border border-beige-dark bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-crimson hover:shadow-lg sm:w-auto"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
@@ -76,7 +58,7 @@ export function CategoryExplorer({ onSelectCategory }: CategoryExplorerProps) {
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-crimson transition-transform group-hover:translate-x-0.5" />
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </div>

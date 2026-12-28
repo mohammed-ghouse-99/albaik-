@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { restaurant } from "@/config/restaurant";
 import { MenuPageClient } from "@/components/menu/MenuPageClient";
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function MenuPage() {
-  return <MenuPageClient />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream pt-28" />}>
+      <MenuPageClient />
+    </Suspense>
+  );
 }

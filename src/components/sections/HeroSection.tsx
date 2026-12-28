@@ -95,7 +95,7 @@ export function HeroSection() {
               className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <Link
-                href="/#menu"
+                href="/menu"
                 className="inline-flex items-center justify-center gap-2 bg-crimson px-7 py-4 font-condensed text-base font-extrabold tracking-wider text-white uppercase shadow-xl transition-all hover:bg-crimson-bright hover:shadow-2xl"
               >
                 <UtensilsCrossed className="h-4 w-4 text-gold" />

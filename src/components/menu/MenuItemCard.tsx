@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Check, Minus, Plus, ShoppingBag } from "lucide-react";
+import { Check, Minus, Plus, ShoppingBag, UtensilsCrossed } from "lucide-react";
 import { getStartingPrice } from "@/data/menu";
 import { formatPrice, clampQuantity } from "@/lib/pricing";
 import { useCartStore } from "@/store/cart-store";
@@ -47,9 +47,9 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden border border-beige-dark bg-white shadow-xs transition-all duration-200 hover:border-crimson/70 hover:shadow-md">
-      {/* Compact Food Visual (when image exists) */}
-      {item.image && (
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
+      {/* Dish-Specific Food Visual or Branded Placeholder (never reuses unrelated dish photos) */}
+      {item.image ? (
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
           <Image
             src={item.image}
             alt={item.name}
@@ -63,17 +63,28 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
             </span>
           )}
         </div>
+      ) : (
+        <div className="pattern-arabian-light relative flex aspect-[16/7] w-full items-center justify-between border-b border-beige-dark bg-beige/70 px-4">
+          <div className="flex items-center gap-2.5 text-deep-red/75">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-crimson/25 bg-white">
+              <UtensilsCrossed className="h-4 w-4 text-crimson" />
+            </div>
+            <span className="font-condensed text-xs font-bold tracking-wider uppercase">
+              Freshly Prepared · Moin Bagh
+            </span>
+          </div>
+          {item.badge && (
+            <span className="font-condensed bg-gold px-2.5 py-0.5 text-[11px] font-extrabold tracking-wider text-charcoal uppercase shadow-xs">
+              {item.badge}
+            </span>
+          )}
+        </div>
       )}
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            {!item.image && item.badge && (
-              <span className="font-condensed mb-1.5 inline-block bg-gold px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-charcoal uppercase">
-                {item.badge}
-              </span>
-            )}
             <h3 className="text-base font-extrabold leading-snug text-charcoal sm:text-lg">
               {item.name}
             </h3>

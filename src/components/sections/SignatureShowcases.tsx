@@ -1,24 +1,12 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { MENU_IMAGES } from "@/data/menu";
 import { buildWhatsAppUrl, whatsappMessages } from "@/lib/whatsapp";
-import type { MenuCategoryId } from "@/types/menu";
 
-interface SignatureShowcasesProps {
-  onSelectCategory?: (categoryId: MenuCategoryId) => void;
-}
-
-export function SignatureShowcases({ onSelectCategory }: SignatureShowcasesProps) {
-  const goToCategory = (categoryId: MenuCategoryId) => {
-    if (onSelectCategory) onSelectCategory(categoryId);
-    const el = document.getElementById("menu");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
+export function SignatureShowcases() {
   return (
-    <div id="showcases" aria-label="Signature food showcases">
+    <div aria-label="Signature food showcases">
       {/* 1. Crispy Broasted Chicken — Bold Crimson */}
       <section className="pattern-arabian-dark overflow-hidden bg-crimson text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8 lg:py-24">
@@ -48,14 +36,13 @@ export function SignatureShowcases({ onSelectCategory }: SignatureShowcasesProps
                 <MessageCircle className="h-5 w-5" />
                 Enquire on WhatsApp
               </a>
-              <button
-                type="button"
-                onClick={() => goToCategory("broasted-chicken")}
+              <Link
+                href="/menu?category=broasted-chicken"
                 className="inline-flex items-center gap-2 border-2 border-white/40 px-5 py-3 font-condensed text-base font-bold tracking-wider text-white uppercase transition-colors hover:border-gold hover:text-gold"
               >
                 View Category
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -112,14 +99,13 @@ export function SignatureShowcases({ onSelectCategory }: SignatureShowcasesProps
               <li>Chicken Juicy Mandi — 1, 2 &amp; 4 Pieces (₹250 / ₹450 / ₹800)</li>
               <li>Fish Mandi, Juicy &amp; Broasted options from ₹320</li>
             </ul>
-            <button
-              type="button"
-              onClick={() => goToCategory("chicken-mandi")}
+            <Link
+              href="/menu?category=chicken-mandi"
               className="mt-8 inline-flex items-center gap-2 bg-crimson px-7 py-3.5 font-condensed text-base font-extrabold tracking-wider text-white uppercase shadow-lg transition-colors hover:bg-deep-red"
             >
               Explore Mandi Menu
               <ArrowRight className="h-4 w-4 text-gold" />
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -160,14 +146,13 @@ export function SignatureShowcases({ onSelectCategory }: SignatureShowcasesProps
                 <p className="font-display text-2xl">₹199</p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => goToCategory("burgers")}
+            <Link
+              href="/menu?category=burgers"
               className="mt-8 inline-flex items-center gap-2 bg-gold px-7 py-3.5 font-condensed text-base font-extrabold tracking-wider text-charcoal uppercase shadow-lg transition-colors hover:bg-gold-hover"
             >
               Shop Burgers &amp; Combos
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </Link>
           </div>
 
           <div className="lg:col-span-7">
@@ -213,21 +198,19 @@ export function SignatureShowcases({ onSelectCategory }: SignatureShowcasesProps
               Peri Peri, Cheese, and Loaded Fries.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => goToCategory("wraps")}
+              <Link
+                href="/menu?category=wraps"
                 className="inline-flex items-center gap-2 bg-charcoal px-6 py-3.5 font-condensed text-base font-extrabold tracking-wider text-white uppercase transition-colors hover:bg-crimson"
               >
                 Explore Wraps
                 <ArrowRight className="h-4 w-4 text-gold" />
-              </button>
-              <button
-                type="button"
-                onClick={() => goToCategory("lite-bites")}
+              </Link>
+              <Link
+                href="/menu?category=lite-bites"
                 className="inline-flex items-center gap-2 border-2 border-charcoal bg-transparent px-6 py-3 font-condensed text-base font-extrabold tracking-wider text-charcoal uppercase transition-colors hover:border-crimson hover:text-crimson"
               >
                 View Fries
-              </button>
+              </Link>
             </div>
           </div>
         </div>
