@@ -1,31 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { MenuSection } from "@/components/menu/MenuSection";
 import { WhatsAppQuickStrip } from "@/components/sections/WhatsAppQuickStrip";
 import { getPublishedCategories } from "@/data/menu";
 import type { MenuCategoryId } from "@/types/menu";
 
+const VALID_CATEGORY_IDS = new Set<string>(getPublishedCategories().map((c) => c.id));
+
 export function MenuPageClient() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
-  const validIds = getPublishedCategories().map((c) => c.id);
 
-  const initialCategory: MenuCategoryId | "all" =
-    categoryParam && validIds.includes(categoryParam as MenuCategoryId)
+  const activeCategory: MenuCategoryId | "all" =
+    categoryParam && VALID_CATEGORY_IDS.has(categoryParam)
       ? (categoryParam as MenuCategoryId)
       : "all";
 
-  const [activeCategory, setActiveCategory] = useState<MenuCategoryId | "all">(initialCategory);
-
-  useEffect(() => {
-    if (categoryParam && validIds.includes(categoryParam as MenuCategoryId)) {
-      setActiveCategory(categoryParam as MenuCategoryId);
-    } else if (!categoryParam) {
-      setActiveCategory("all");
+  const handleCategoryChange = (nextCategory: MenuCategoryId | "all") => {
+    if (nextCategory === "all") {
+      router.replace("/menu", { scroll: false });
+    } else {
+      router.replace(`/menu?category=${nextCategory}`, { scroll: false });
     }
-  }, [categoryParam, validIds]);
+  };
 
   return (
     <div className="pt-[74px]">
@@ -41,7 +40,7 @@ export function MenuPageClient() {
       </div>
       <MenuSection
         activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
+        onCategoryChange={handleCategoryChange}
         headingLevel="h1"
       />
       <WhatsAppQuickStrip />
