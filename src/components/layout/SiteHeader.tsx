@@ -207,28 +207,25 @@ export function SiteHeader() {
 
               <nav aria-label="Mobile links" className="flex-1 overflow-y-auto px-5 py-6">
                 <ul className="space-y-1">
-                  {navLinks.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="font-display flex items-center justify-between border-b border-white/10 py-3.5 text-2xl tracking-wide text-white transition-colors hover:text-gold"
-                      >
-                        <span>{link.label}</span>
-                        <span className="text-gold/60">→</span>
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link
-                      href="/menu"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-display flex items-center justify-between border-b border-white/10 py-3.5 text-2xl tracking-wide text-gold transition-colors hover:text-white"
-                    >
-                      <span>Full Digital Menu</span>
-                      <span>→</span>
-                    </Link>
-                  </li>
+                  {navLinks.map((link) => {
+                    const active = pathname === link.href;
+                    return (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "font-display flex items-center justify-between border-b border-white/10 py-3.5 text-2xl tracking-wide transition-colors hover:text-gold",
+                            active ? "text-gold" : "text-white"
+                          )}
+                        >
+                          <span>{link.label}</span>
+                          <span className="text-gold/60">→</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
 
                 <div className="mt-8 space-y-3">

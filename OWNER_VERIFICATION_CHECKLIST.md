@@ -25,4 +25,14 @@ Before announcing the website publicly, please confirm these pending items with 
 - [ ] **Delivery coverage & charges** (if publishing on site).
 - [ ] **Production domain** → set `NEXT_PUBLIC_SITE_URL` environment variable on Vercel for canonical SEO URLs & `sitemap.xml`.
 - [ ] **Active offers / discounts** → add verified promotions to `src/data/offers.ts`.
-- [ ] **Final photography:** The current `public/food/` photos are cohesive editorial illustrations created for launch; swap in owner-approved real restaurant photos whenever ready.
+- [ ] **Final photography:** 20 published menu items have unique dish-specific images in `public/images/menu/` (via `src/data/menu-images.ts`). Supply or generate dedicated dish-specific photos for the remaining items (never reuse unrelated dish photos):
+  - **Burgers:** `Spicy Burger`
+  - **Wraps:** `Jumbo Double Wrap`, `Fish Wrap`
+  - **Pizza:** `AL-BAIK Special Pizza`, `Chicken Italian Pizza`, `Chicken Margherita Pizza`, `Chicken Peri Peri Pizza`, `Chicken BBQ Pizza`
+  - **Lite Bites:** `Peri Peri Fries`, `Cheese Fries`
+  - **Chicken Mandi:** `Chicken Juicy Mandi`
+  - **Fish Mandi:** `Fish Mandi`, `Fish Juicy Mandi`, `Fish Broasted Mandi`
+  - **Starters:** `Ohad Combo` (confirm exact combo items first), `Butter Malai Fish`
+  - **Curry Items:** `Butter Chicken`, `Mutton Masala`, `Mutton Chatpata`, `Fish Masala`
+  - **Rotis & Bread:** `Rumali Roti`
+  - **Extra Items:** `Mandi Rice`, `Fish Mandi Extra Piece`, `Fish Juicy Mandi Extra Piece`, `Chicken Juicy Extra Piece`, `Chicken Faham Extra Piece`, `Extra Boiled Mutton`, `Extra Fried Mutton`, `Extra Juicy Mutton`
